@@ -7,9 +7,9 @@
   status: open | fulfilled
   image: public image URL or empty string
 */
+console.log("WANTED BOARD SCRIPT LOADED");
 
 const listings = [
-
   {
     id: 1,
     title: "Looking for a handheld console",
@@ -52,9 +52,8 @@ const listings = [
     image: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:urtd2vii7l42fny3pnun7sih/bafkreib44wpftzeag6x4hbtsmpiqcoowpts36jn6nyt4ni7pe2k7oxvmqa",
     date: "2026-12-12"
   }
-
 ];
-
+console.log("Listings:", listings);
 // ELEMENTS
 
 const listingsContainer =
