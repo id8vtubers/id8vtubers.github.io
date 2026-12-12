@@ -4,11 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A community board for things wanted and offered.">
+
+  <meta name="description"
+    content="A community board for things wanted and offered.">
+
   <title>Wanted. | Community Board</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
 
   <header class="site-header">
@@ -17,9 +22,12 @@
   </header>
 
   <main>
+
     <section class="hero">
       <p class="eyebrow">THE COMMUNITY MARKETPLACE</p>
+
       <h1>Find something.<br>Offer something.</h1>
+
       <p class="hero-description">
         A shared space to post things you're looking for
         or things you have available.
@@ -30,10 +38,12 @@
           <strong id="total-count">0</strong>
           <span>TOTAL POSTS</span>
         </div>
+
         <div>
           <strong id="open-count">0</strong>
-          <span>AVAILABLE</span>
+          <span>OPEN</span>
         </div>
+
         <div>
           <strong id="fulfilled-count">0</strong>
           <span>FULFILLED</span>
@@ -42,15 +52,18 @@
     </section>
 
     <section class="board">
+
       <div class="board-heading">
         <div>
           <p class="eyebrow">EXPLORE</p>
           <h2>Community listings</h2>
         </div>
+
         <span id="results-count"></span>
       </div>
 
       <div class="filters">
+
         <input
           type="search"
           id="search"
@@ -58,21 +71,28 @@
           aria-label="Search listings"
         >
 
-        <select id="category-filter" aria-label="Filter by category">
+        <select id="category-filter">
           <option value="all">All categories</option>
         </select>
 
-        <select id="type-filter" aria-label="Filter by listing type">
+        <select id="type-filter">
           <option value="all">Wanted & offered</option>
           <option value="wanted">Wanted</option>
           <option value="offered">Offered</option>
         </select>
 
-        <select id="status-filter" aria-label="Filter by status">
+        <select id="status-filter">
           <option value="all">All statuses</option>
           <option value="open">Open</option>
           <option value="fulfilled">Fulfilled</option>
         </select>
+
+        <select id="sort-filter">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="alphabetical">Alphabetical</option>
+        </select>
+
       </div>
 
       <div id="listings" class="listings"></div>
@@ -81,8 +101,24 @@
         <h3>No listings found</h3>
         <p>Try changing your search or filters.</p>
       </div>
+
     </section>
+
   </main>
+
+  <!-- Listing detail popup -->
+
+  <dialog id="listing-dialog" class="listing-dialog">
+
+    <button
+      id="close-dialog"
+      class="close-dialog"
+      aria-label="Close details"
+    >×</button>
+
+    <div id="dialog-content"></div>
+
+  </dialog>
 
   <footer>
     <p>WANTED. — A community board.</p>
