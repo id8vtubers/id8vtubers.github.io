@@ -38,6 +38,16 @@ const listings = [
     status: "fulfilled",
     image: "",
     date: "2026-12-05"
+  },
+  {
+    id: 4,
+    title: "Test Listing",
+    description: "Listing to test this feature",
+    category: "Test",
+    type: "wanted",
+    status: "open",
+    image: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:urtd2vii7l42fny3pnun7sih/bafkreib44wpftzeag6x4hbtsmpiqcoowpts36jn6nyt4ni7pe2k7oxvmqa",
+    date: "2026-12-12"
   }
 ];
 
