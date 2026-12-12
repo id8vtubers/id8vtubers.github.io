@@ -301,4 +301,113 @@ footer {
     flex-direction: column;
     gap: 5px;
   }
+  
+/* VERSION 2 ADDITIONS */
+
+/* Sorting filter */
+
+#sort-filter {
+  grid-column: 1 / -1;
+  max-width: 240px;
+}
+
+/* Listing image */
+
+.listing-image {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.listing-image:hover {
+  opacity: 0.88;
+}
+
+/* Listing cards */
+
+.listing-card {
+  cursor: pointer;
+}
+
+.listing-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Detail popup */
+
+.listing-dialog {
+  border: none;
+  padding: 0;
+  width: min(540px, 92%);
+  max-height: 90vh;
+  border-radius: 16px;
+  color: var(--text);
+  background: white;
+  box-shadow: 0 20px 70px #0003;
+  overflow-y: auto;
+}
+
+.listing-dialog::backdrop {
+  background: #101b2bd9;
+  backdrop-filter: blur(4px);
+}
+
+.close-dialog {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px -45px 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #172331;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.dialog-image {
+  width: 100%;
+  max-height: 330px;
+  object-fit: cover;
+  display: block;
+}
+
+.dialog-body {
+  padding: 25px;
+}
+
+.dialog-body h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+  margin: 14px 0;
+}
+
+.dialog-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.dialog-meta {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 580px) {
+  #sort-filter {
+    max-width: none;
+  }
+
+  .listing-dialog {
+    width: 94%;
+  }
+}
+
 }
