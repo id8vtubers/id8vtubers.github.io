@@ -50,58 +50,100 @@
         </div>
       </div>
     </section>
-
     <section class="board">
-
-      <div class="board-heading">
-        <div>
-          <p class="eyebrow">EXPLORE</p>
-          <h2>Community listings</h2>
+    
+      <!-- CATEGORY OVERVIEW -->
+    
+      <div id="category-view">
+    
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">EXPLORE THE BOARD</p>
+            <h2>Browse categories</h2>
+            <p class="section-description">
+              Find what you're looking for.
+            </p>
+          </div>
+    
+          <span id="category-count"></span>
         </div>
-
-        <span id="results-count"></span>
+    
+        <div class="filters">
+          <input
+            type="search"
+            id="search"
+            placeholder="Search categories or listings..."
+            aria-label="Search categories"
+          >
+        </div>
+    
+        <div id="categories" class="category-grid"></div>
+    
+        <div id="category-empty" class="empty-message" hidden>
+          <h3>No categories found</h3>
+          <p>Try another search.</p>
+        </div>
+    
       </div>
-
-      <div class="filters">
-
-        <input
-          type="search"
-          id="search"
-          placeholder="Search listings..."
-          aria-label="Search listings"
-        >
-
-        <select id="category-filter">
-          <option value="all">All categories</option>
-        </select>
-
-        <select id="type-filter">
-          <option value="all">Wanted & offered</option>
-          <option value="wanted">Wanted</option>
-          <option value="offered">Offered</option>
-        </select>
-
-        <select id="status-filter">
-          <option value="all">All statuses</option>
-          <option value="open">Open</option>
-          <option value="fulfilled">Fulfilled</option>
-        </select>
-
-        <select id="sort-filter">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="alphabetical">Alphabetical</option>
-        </select>
-
+    
+    
+      <!-- INDIVIDUAL CATEGORY -->
+    
+      <div id="listing-view" hidden>
+    
+        <div class="category-navigation">
+          <button id="back-categories" class="back-button">
+            ← All categories
+          </button>
+        </div>
+    
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">CATEGORY</p>
+            <h2 id="active-category-title"></h2>
+            <p class="section-description" id="active-category-count"></p>
+          </div>
+    
+          <span id="results-count"></span>
+        </div>
+    
+        <div class="filters">
+    
+          <input
+            type="search"
+            id="listing-search"
+            placeholder="Search listings..."
+          >
+    
+          <select id="type-filter">
+            <option value="all">Wanted & offered</option>
+            <option value="wanted">Wanted</option>
+            <option value="offered">Offered</option>
+          </select>
+    
+          <select id="status-filter">
+            <option value="all">All statuses</option>
+            <option value="open">Open</option>
+            <option value="fulfilled">Fulfilled</option>
+          </select>
+    
+          <select id="sort-filter">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="alphabetical">Alphabetical</option>
+          </select>
+    
+        </div>
+    
+        <div id="listings" class="listings"></div>
+    
+        <div id="empty-message" class="empty-message" hidden>
+          <h3>No listings found</h3>
+          <p>Try changing your filters.</p>
+        </div>
+    
       </div>
-
-      <div id="listings" class="listings"></div>
-
-      <div id="empty-message" class="empty-message" hidden>
-        <h3>No listings found</h3>
-        <p>Try changing your search or filters.</p>
-      </div>
-
+    
     </section>
 
   </main>
