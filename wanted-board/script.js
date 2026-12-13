@@ -1,68 +1,107 @@
-/*
-  WANTED BOARD - CATEGORY VERSION V3
 
-  Manage all listings in this array.
+/*
+  WANTED BOARD V4
+  Organize listings inside categories.
 
   type: wanted | offered
   status: open | fulfilled
-  image: public image URL or empty string
+  images: array of image URLs
 */
 
-const listings = [
+const categories = [
 
   {
-    id: 1,
-    title: "Looking for a handheld console",
-    description: "Looking for an older handheld gaming device in good condition.",
-    category: "Games",
-    type: "wanted",
-    status: "open",
-    image: "",
-    date: "2026-12-10"
+    id: "games",
+    name: "Games",
+
+    listings: [
+      {
+        title: "Looking for a handheld console",
+        description: "Looking for an older handheld gaming device in good condition.",
+
+        type: "wanted",
+        status: "open",
+        date: "2026-12-12",
+
+        images: [
+          "assets/console-1.jpg",
+          "assets/console-2.jpg"
+        ]
+      },
+
+      {
+        title: "Old games available",
+        description: "Some older games available for someone who wants them.",
+
+        type: "offered",
+        status: "open",
+        date: "2026-12-11",
+
+        images: [
+          "assets/games-1.jpg"
+        ]
+      }
+    ]
   },
 
   {
-    id: 2,
-    title: "Desk lamp available",
-    description: "Have an extra desk lamp available for someone who needs one.",
-    category: "Home",
-    type: "offered",
-    status: "open",
-    image: "",
-    date: "2026-12-09"
+    id: "home",
+    name: "Home",
+
+    listings: [
+      {
+        title: "Desk lamp available",
+        description: "Extra desk lamp in good condition.",
+
+        type: "offered",
+        status: "open",
+        date: "2026-12-10",
+
+        images: [
+          "assets/lamp.jpg"
+        ]
+      }
+    ]
   },
 
   {
-    id: 3,
-    title: "Looking for art supplies",
-    description: "Interested in spare sketchbooks, pencils, markers, or other art materials.",
-    category: "Art",
-    type: "wanted",
-    status: "fulfilled",
-    image: "",
-    date: "2026-12-05"
+    id: "art",
+    name: "Art",
+
+    listings: [
+      {
+        title: "Looking for art supplies",
+        description: "Interested in spare sketchbooks, pencils, markers, or other art materials.",
+
+        type: "wanted",
+        status: "fulfilled",
+        date: "2026-12-05",
+
+        images: []
+      }
+    ]
   },
 
   {
-    id: 4,
-    title: "Old video games",
-    description: "Looking for older games to add to a collection.",
-    category: "Games",
-    type: "wanted",
-    status: "open",
-    image: "",
-    date: "2026-12-12"
-  }, 
-  {
-    id: 5,
-    title: "Test Listing",
-    description: "Listing to test this feature",
-    category: "Test",
-    type: "wanted",
-    status: "open",
-    image: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:urtd2vii7l42fny3pnun7sih/bafkreib44wpftzeag6x4hbtsmpiqcoowpts36jn6nyt4ni7pe2k7oxvmqa",
-    date: "2026-12-12"
+    id: "vtuber",
+    name: "Vtuber",
+
+    listings: [
+      {
+        title: "Pipkin Pippa",
+        description: "This rabbit needs to get it.",
+
+        type: "wanted",
+        status: "open",
+        date: "2026-12-05",
+
+        images: [
+          "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vpnk2jcvw56t4jr4xbfeih5y/bafkreicktgiglb72ddcaizbnd2gk7g7kwei574jgldlxql3exbgzaaovwu"
+        ]
+      }
+    ]
   }
+
 ];
 
 
@@ -87,29 +126,68 @@ const dialogContent = document.getElementById("dialog-content");
 let activeCategory = null;
 
 
-// STATISTICS
+// RANDOM PREVIEW SELECTION
+// Generated once so previews don't change while searching.
 
-function updateStats() {
+const categoryPreviews = new Map();
 
-  document.getElementById("total-count").textContent =
-    listings.length;
+function shuffle(items) {
 
-  document.getElementById("open-count").textContent =
-    listings.filter(item => item.status === "open").length;
+  const result = [...items];
 
-  document.getElementById("fulfilled-count").textContent =
-    listings.filter(item => item.status === "fulfilled").length;
+  for (let i = result.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i], result[j]] = [result[j], result[i]];
+
+  }
+
+  return result;
+
+}
+
+categories.forEach(category => {
+
+  categoryPreviews.set(
+    category.id,
+    shuffle(category.listings).slice(0, 4)
+  );
+
+});
+
+
+// ALL LISTINGS HELPER
+
+function getAllListings() {
+
+  return categories.flatMap(category =>
+
+    category.listings.map(item => ({
+      ...item,
+      category: category.name,
+      categoryId: category.id
+    }))
+
+  );
 
 }
 
 
-// CATEGORY DATA
+// STATISTICS
 
-function getCategories() {
+function updateStats() {
 
-  return [...new Set(
-    listings.map(item => item.category)
-  )].sort((a, b) => a.localeCompare(b));
+  const allListings = getAllListings();
+
+  document.getElementById("total-count").textContent =
+    allListings.length;
+
+  document.getElementById("open-count").textContent =
+    allListings.filter(item => item.status === "open").length;
+
+  document.getElementById("fulfilled-count").textContent =
+    allListings.filter(item => item.status === "fulfilled").length;
 
 }
 
@@ -157,26 +235,22 @@ function createImage(url, title, className = "listing-image") {
 
 // CATEGORY PREVIEW
 
-function createCategoryPreview(categoryListings) {
+function createCategoryPreview(category) {
 
   const preview = document.createElement("div");
 
   preview.className = "category-preview";
 
-  // Only show the first four listings that have images.
-  const images = categoryListings
-    .filter(item => item.image)
-    .slice(0, 4);
+  const selected = categoryPreviews.get(category.id) || [];
 
-  if (images.length === 0) {
+  preview.dataset.count = selected.length;
+
+  if (selected.length === 0) {
 
     const placeholder = document.createElement("div");
 
     placeholder.className = "category-preview-placeholder";
-    placeholder.textContent = "No images yet";
-
-    placeholder.style.gridColumn = "1 / -1";
-    placeholder.style.gridRow = "1 / -1";
+    placeholder.textContent = "No listings yet";
 
     preview.appendChild(placeholder);
 
@@ -184,17 +258,35 @@ function createCategoryPreview(categoryListings) {
 
   }
 
-  images.forEach(item => {
+  selected.forEach(item => {
 
-    const img = createImage(
-      item.image,
-      item.title,
-      "category-preview-image"
-    );
+    const tile = document.createElement("div");
 
-    if (img) {
-      preview.appendChild(img);
+    tile.className = "category-preview-tile";
+
+    const firstImage = item.images?.[0];
+
+    if (firstImage) {
+
+      const img = createImage(
+        firstImage,
+        item.title,
+        "category-preview-image"
+      );
+
+      if (img) {
+        tile.appendChild(img);
+      } else {
+        tile.textContent = "No image";
+      }
+
+    } else {
+
+      tile.textContent = "No image";
+
     }
+
+    preview.appendChild(tile);
 
   });
 
@@ -203,41 +295,33 @@ function createCategoryPreview(categoryListings) {
 }
 
 
-// CREATE CATEGORY CARD
+// CATEGORY CARD
 
 function createCategoryCard(category) {
 
-  const categoryListings = listings.filter(
-    item => item.category === category
-  );
+  const items = category.listings;
 
   const card = document.createElement("article");
 
   card.className = "category-card";
   card.tabIndex = 0;
   card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Browse ${category}`);
+  card.setAttribute("aria-label", `Browse ${category.name}`);
 
-  // Preview images
-
-  card.appendChild(
-    createCategoryPreview(categoryListings)
-  );
-
-  // Information
+  card.appendChild(createCategoryPreview(category));
 
   const info = document.createElement("div");
 
   info.className = "category-info";
 
   const title = document.createElement("h3");
-  title.textContent = category;
+  title.textContent = category.name;
 
-  const description = document.createElement("p");
-
-  const openCount = categoryListings.filter(
+  const openCount = items.filter(
     item => item.status === "open"
   ).length;
+
+  const description = document.createElement("p");
 
   description.textContent =
     `${openCount} open listing${openCount === 1 ? "" : "s"}`;
@@ -249,8 +333,9 @@ function createCategoryCard(category) {
   const count = document.createElement("span");
 
   count.className = "category-count";
+
   count.textContent =
-    `${categoryListings.length} total listing${categoryListings.length === 1 ? "" : "s"}`;
+    `${items.length} total listing${items.length === 1 ? "" : "s"}`;
 
   const arrow = document.createElement("span");
 
@@ -262,8 +347,6 @@ function createCategoryCard(category) {
   info.append(title, description, bottom);
 
   card.appendChild(info);
-
-  // Open category
 
   card.addEventListener("click", () => {
     openCategory(category);
@@ -288,36 +371,32 @@ function createCategoryCard(category) {
 }
 
 
-// RENDER CATEGORY OVERVIEW
+// CATEGORY OVERVIEW
 
 function renderCategories() {
 
-  const search = searchInput.value
-    .toLowerCase()
-    .trim();
+  const search = searchInput.value.toLowerCase().trim();
 
-  const categories = getCategories().filter(category => {
+  const filtered = categories.filter(category => {
 
-    const categoryListings = listings.filter(
-      item => item.category === category
-    );
+    const categoryMatches =
+      category.name.toLowerCase().includes(search);
 
-    const matchesCategory =
-      category.toLowerCase().includes(search);
+    const listingMatches = category.listings.some(item =>
 
-    const matchesListing = categoryListings.some(item =>
       `${item.title} ${item.description}`
         .toLowerCase()
         .includes(search)
+
     );
 
-    return matchesCategory || matchesListing;
+    return categoryMatches || listingMatches;
 
   });
 
   categoryContainer.replaceChildren();
 
-  categories.forEach(category => {
+  filtered.forEach(category => {
 
     categoryContainer.appendChild(
       createCategoryCard(category)
@@ -326,15 +405,15 @@ function renderCategories() {
   });
 
   document.getElementById("category-count").textContent =
-    `${categories.length} categor${categories.length === 1 ? "y" : "ies"}`;
+    `${filtered.length} categor${filtered.length === 1 ? "y" : "ies"}`;
 
   document.getElementById("category-empty").hidden =
-    categories.length !== 0;
+    filtered.length !== 0;
 
 }
 
 
-// OPEN A CATEGORY
+// OPEN CATEGORY
 
 function openCategory(category) {
 
@@ -344,7 +423,7 @@ function openCategory(category) {
   listingView.hidden = false;
 
   document.getElementById("active-category-title")
-    .textContent = category;
+    .textContent = category.name;
 
   listingSearch.value = "";
   typeFilter.value = "all";
@@ -361,7 +440,7 @@ function openCategory(category) {
 }
 
 
-// RETURN TO CATEGORIES
+// BACK TO CATEGORIES
 
 function showCategories() {
 
@@ -382,7 +461,7 @@ function showCategories() {
 }
 
 
-// CREATE LISTING CARD
+// LISTING CARD
 
 function createCard(item) {
 
@@ -393,7 +472,9 @@ function createCard(item) {
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `View ${item.title}`);
 
-  const image = createImage(item.image, item.title);
+  const firstImage = item.images?.[0];
+
+  const image = createImage(firstImage, item.title);
 
   if (image) {
 
@@ -450,9 +531,7 @@ function createCard(item) {
 
   card.appendChild(content);
 
-  card.addEventListener("click", () => {
-    openDetails(item);
-  });
+  card.addEventListener("click", () => openDetails(item));
 
   card.addEventListener("keydown", event => {
 
@@ -473,21 +552,36 @@ function createCard(item) {
 }
 
 
-// LISTING DETAILS
+// LISTING DETAILS AND IMAGE GALLERY
 
 function openDetails(item) {
 
   dialogContent.replaceChildren();
 
-  const image = createImage(
-    item.image,
-    item.title,
-    "dialog-image"
-  );
+  const images = item.images || [];
 
-  if (image) {
-    image.loading = "eager";
-    dialogContent.appendChild(image);
+  if (images.length > 0) {
+
+    const gallery = document.createElement("div");
+
+    gallery.className = "dialog-gallery";
+
+    images.forEach((url, index) => {
+
+      const img = createImage(
+        url,
+        `${item.title} - image ${index + 1}`,
+        "dialog-image"
+      );
+
+      if (img) {
+        gallery.appendChild(img);
+      }
+
+    });
+
+    dialogContent.appendChild(gallery);
+
   }
 
   const body = document.createElement("div");
@@ -526,7 +620,9 @@ function openDetails(item) {
   const meta = document.createElement("div");
 
   meta.className = "dialog-meta";
-  meta.textContent = `Posted on ${item.date}`;
+
+  meta.textContent =
+    `Posted on ${item.date} · ${images.length} image${images.length === 1 ? "" : "s"}`;
 
   body.append(labels, title, category, description, meta);
 
@@ -537,81 +633,53 @@ function openDetails(item) {
 }
 
 
-// RENDER CATEGORY LISTINGS
+// RENDER LISTINGS
 
 function renderListings() {
 
-  const search = listingSearch.value
-    .toLowerCase()
-    .trim();
+  if (!activeCategory) return;
+
+  const search = listingSearch.value.toLowerCase().trim();
 
   const type = typeFilter.value;
   const status = statusFilter.value;
   const sort = sortFilter.value;
 
-  let filtered = listings.filter(item => {
+  let filtered = activeCategory.listings
+    .map(item => ({
+      ...item,
+      category: activeCategory.name,
+      categoryId: activeCategory.id
+    }))
+    .filter(item => {
 
-    const matchesCategory =
-      item.category === activeCategory;
+      const searchableText =
+        `${item.title} ${item.description}`.toLowerCase();
 
-    const searchableText =
-      `${item.title} ${item.description} ${item.category}`
-        .toLowerCase();
+      return (
+        searchableText.includes(search) &&
+        (type === "all" || item.type === type) &&
+        (status === "all" || item.status === status)
+      );
 
-    const matchesSearch =
-      searchableText.includes(search);
-
-    const matchesType =
-      type === "all" || item.type === type;
-
-    const matchesStatus =
-      status === "all" || item.status === status;
-
-    return (
-      matchesCategory &&
-      matchesSearch &&
-      matchesType &&
-      matchesStatus
-    );
-
-  });
-
-  // SORT
+    });
 
   if (sort === "newest") {
-
-    filtered.sort((a, b) =>
-      b.date.localeCompare(a.date)
-    );
-
+    filtered.sort((a, b) => b.date.localeCompare(a.date));
   }
 
   if (sort === "oldest") {
-
-    filtered.sort((a, b) =>
-      a.date.localeCompare(b.date)
-    );
-
+    filtered.sort((a, b) => a.date.localeCompare(b.date));
   }
 
   if (sort === "alphabetical") {
-
-    filtered.sort((a, b) =>
-      a.title.localeCompare(b.title)
-    );
-
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
   }
-
-  // DISPLAY
 
   listingsContainer.replaceChildren();
 
   filtered.forEach(item => {
-
-    listingsContainer.appendChild(
-      createCard(item)
-    );
-
+    listingsContainer.appendChild(createCard(item));
   });
 
   document.getElementById("results-count").textContent =
@@ -619,9 +687,7 @@ function renderListings() {
 
   document.getElementById("active-category-count")
     .textContent =
-      `${listings.filter(item =>
-        item.category === activeCategory
-      ).length} total listings in this category`;
+      `${activeCategory.listings.length} total listings in this category`;
 
   document.getElementById("empty-message").hidden =
     filtered.length !== 0;
@@ -660,4 +726,3 @@ dialog.addEventListener("click", event => {
 
 updateStats();
 renderCategories();
-
