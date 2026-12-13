@@ -53,56 +53,94 @@ const listings = [
     date: "2026-12-12"
   }
 ];
-console.log("Listings:", listings);
+
+/*
+  WANTED BOARD - CATEGORY VERSION
+
+  Manage all listings in this array.
+
+  type: wanted | offered
+  status: open | fulfilled
+  image: public image URL or empty string
+*/
+
+const listings = [
+
+  {
+    id: 1,
+    title: "Looking for a handheld console",
+    description: "Looking for an older handheld gaming device in good condition.",
+    category: "Games",
+    type: "wanted",
+    status: "open",
+    image: "",
+    date: "2026-12-10"
+  },
+
+  {
+    id: 2,
+    title: "Desk lamp available",
+    description: "Have an extra desk lamp available for someone who needs one.",
+    category: "Home",
+    type: "offered",
+    status: "open",
+    image: "",
+    date: "2026-12-09"
+  },
+
+  {
+    id: 3,
+    title: "Looking for art supplies",
+    description: "Interested in spare sketchbooks, pencils, markers, or other art materials.",
+    category: "Art",
+    type: "wanted",
+    status: "fulfilled",
+    image: "",
+    date: "2026-12-05"
+  },
+
+  {
+    id: 4,
+    title: "Old video games",
+    description: "Looking for older games to add to a collection.",
+    category: "Games",
+    type: "wanted",
+    status: "open",
+    image: "",
+    date: "2026-12-12"
+  }, 
+  {
+    id: 5,
+    title: "Test Listing",
+    description: "Listing to test this feature",
+    category: "Test",
+    type: "wanted",
+    status: "open",
+    image: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:urtd2vii7l42fny3pnun7sih/bafkreib44wpftzeag6x4hbtsmpiqcoowpts36jn6nyt4ni7pe2k7oxvmqa",
+    date: "2026-12-12"
+  }
+];
+
+
 // ELEMENTS
 
-const listingsContainer =
-  document.getElementById("listings");
+const categoryView = document.getElementById("category-view");
+const listingView = document.getElementById("listing-view");
 
-const searchInput =
-  document.getElementById("search");
+const categoryContainer = document.getElementById("categories");
+const listingsContainer = document.getElementById("listings");
 
-const categoryFilter =
-  document.getElementById("category-filter");
+const searchInput = document.getElementById("search");
+const listingSearch = document.getElementById("listing-search");
 
-const typeFilter =
-  document.getElementById("type-filter");
+const typeFilter = document.getElementById("type-filter");
+const statusFilter = document.getElementById("status-filter");
+const sortFilter = document.getElementById("sort-filter");
 
-const statusFilter =
-  document.getElementById("status-filter");
+const dialog = document.getElementById("listing-dialog");
+const dialogContent = document.getElementById("dialog-content");
 
-const sortFilter =
-  document.getElementById("sort-filter");
-
-const dialog =
-  document.getElementById("listing-dialog");
-
-const dialogContent =
-  document.getElementById("dialog-content");
-
-
-// CATEGORIES
-
-function loadCategories() {
-
-  const categories = [
-    ...new Set(
-      listings.map(item => item.category)
-    )
-  ].sort();
-
-  categories.forEach(category => {
-
-    const option = document.createElement("option");
-
-    option.value = category;
-    option.textContent = category;
-
-    categoryFilter.appendChild(option);
-
-  });
-
-}
+let activeCategory = null;
 
 
 // STATISTICS
@@ -113,27 +151,34 @@ function updateStats() {
     listings.length;
 
   document.getElementById("open-count").textContent =
-    listings.filter(item =>
-      item.status === "open"
-    ).length;
+    listings.filter(item => item.status === "open").length;
 
   document.getElementById("fulfilled-count").textContent =
-    listings.filter(item =>
-      item.status === "fulfilled"
-    ).length;
+    listings.filter(item => item.status === "fulfilled").length;
+
+}
+
+
+// CATEGORY DATA
+
+function getCategories() {
+
+  return [...new Set(
+    listings.map(item => item.category)
+  )].sort((a, b) => a.localeCompare(b));
 
 }
 
 
 // IMAGE HELPER
 
-function createImage(url, title) {
+function createImage(url, title, className = "listing-image") {
 
   if (!url) return null;
 
   try {
 
-    const parsed = new URL(url);
+    const parsed = new URL(url, document.baseURI);
 
     if (!["https:", "http:"].includes(parsed.protocol)) {
       return null;
@@ -148,7 +193,7 @@ function createImage(url, title) {
   img.src = url;
   img.alt = title;
   img.loading = "lazy";
-  img.className = "listing-image";
+  img.className = className;
 
   img.onerror = () => {
 
@@ -166,6 +211,233 @@ function createImage(url, title) {
 }
 
 
+// CATEGORY PREVIEW
+
+function createCategoryPreview(categoryListings) {
+
+  const preview = document.createElement("div");
+
+  preview.className = "category-preview";
+
+  // Only show the first four listings that have images.
+  const images = categoryListings
+    .filter(item => item.image)
+    .slice(0, 4);
+
+  if (images.length === 0) {
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "category-preview-placeholder";
+    placeholder.textContent = "No images yet";
+
+    placeholder.style.gridColumn = "1 / -1";
+    placeholder.style.gridRow = "1 / -1";
+
+    preview.appendChild(placeholder);
+
+    return preview;
+
+  }
+
+  images.forEach(item => {
+
+    const img = createImage(
+      item.image,
+      item.title,
+      "category-preview-image"
+    );
+
+    if (img) {
+      preview.appendChild(img);
+    }
+
+  });
+
+  return preview;
+
+}
+
+
+// CREATE CATEGORY CARD
+
+function createCategoryCard(category) {
+
+  const categoryListings = listings.filter(
+    item => item.category === category
+  );
+
+  const card = document.createElement("article");
+
+  card.className = "category-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Browse ${category}`);
+
+  // Preview images
+
+  card.appendChild(
+    createCategoryPreview(categoryListings)
+  );
+
+  // Information
+
+  const info = document.createElement("div");
+
+  info.className = "category-info";
+
+  const title = document.createElement("h3");
+  title.textContent = category;
+
+  const description = document.createElement("p");
+
+  const openCount = categoryListings.filter(
+    item => item.status === "open"
+  ).length;
+
+  description.textContent =
+    `${openCount} open listing${openCount === 1 ? "" : "s"}`;
+
+  const bottom = document.createElement("div");
+
+  bottom.className = "category-info-bottom";
+
+  const count = document.createElement("span");
+
+  count.className = "category-count";
+  count.textContent =
+    `${categoryListings.length} total listing${categoryListings.length === 1 ? "" : "s"}`;
+
+  const arrow = document.createElement("span");
+
+  arrow.className = "category-arrow";
+  arrow.textContent = "→";
+
+  bottom.append(count, arrow);
+
+  info.append(title, description, bottom);
+
+  card.appendChild(info);
+
+  // Open category
+
+  card.addEventListener("click", () => {
+    openCategory(category);
+  });
+
+  card.addEventListener("keydown", event => {
+
+    if (
+      event.target === card &&
+      (event.key === "Enter" || event.key === " ")
+    ) {
+
+      event.preventDefault();
+      openCategory(category);
+
+    }
+
+  });
+
+  return card;
+
+}
+
+
+// RENDER CATEGORY OVERVIEW
+
+function renderCategories() {
+
+  const search = searchInput.value
+    .toLowerCase()
+    .trim();
+
+  const categories = getCategories().filter(category => {
+
+    const categoryListings = listings.filter(
+      item => item.category === category
+    );
+
+    const matchesCategory =
+      category.toLowerCase().includes(search);
+
+    const matchesListing = categoryListings.some(item =>
+      `${item.title} ${item.description}`
+        .toLowerCase()
+        .includes(search)
+    );
+
+    return matchesCategory || matchesListing;
+
+  });
+
+  categoryContainer.replaceChildren();
+
+  categories.forEach(category => {
+
+    categoryContainer.appendChild(
+      createCategoryCard(category)
+    );
+
+  });
+
+  document.getElementById("category-count").textContent =
+    `${categories.length} categor${categories.length === 1 ? "y" : "ies"}`;
+
+  document.getElementById("category-empty").hidden =
+    categories.length !== 0;
+
+}
+
+
+// OPEN A CATEGORY
+
+function openCategory(category) {
+
+  activeCategory = category;
+
+  categoryView.hidden = true;
+  listingView.hidden = false;
+
+  document.getElementById("active-category-title")
+    .textContent = category;
+
+  listingSearch.value = "";
+  typeFilter.value = "all";
+  statusFilter.value = "all";
+  sortFilter.value = "newest";
+
+  renderListings();
+
+  window.scrollTo({
+    top: document.querySelector(".board").offsetTop,
+    behavior: "smooth"
+  });
+
+}
+
+
+// RETURN TO CATEGORIES
+
+function showCategories() {
+
+  activeCategory = null;
+
+  listingView.hidden = true;
+  categoryView.hidden = false;
+
+  searchInput.value = "";
+
+  renderCategories();
+
+  window.scrollTo({
+    top: document.querySelector(".board").offsetTop,
+    behavior: "smooth"
+  });
+
+}
+
+
 // CREATE LISTING CARD
 
 function createCard(item) {
@@ -176,8 +448,6 @@ function createCard(item) {
   card.tabIndex = 0;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `View ${item.title}`);
-
-  // IMAGE
 
   const image = createImage(item.image, item.title);
 
@@ -196,13 +466,9 @@ function createCard(item) {
 
   }
 
-  // CONTENT
-
   const content = document.createElement("div");
 
   content.className = "listing-content";
-
-  // LABELS
 
   const labels = document.createElement("div");
 
@@ -225,19 +491,11 @@ function createCard(item) {
 
   labels.append(type, status, category);
 
-  // TITLE
-
   const title = document.createElement("h3");
-
   title.textContent = item.title;
 
-  // DESCRIPTION
-
   const description = document.createElement("p");
-
   description.textContent = item.description;
-
-  // FOOTER
 
   const footer = document.createElement("div");
 
@@ -247,8 +505,6 @@ function createCard(item) {
   content.append(labels, title, description, footer);
 
   card.appendChild(content);
-
-  // OPEN DETAILS
 
   card.addEventListener("click", () => {
     openDetails(item);
@@ -279,15 +535,15 @@ function openDetails(item) {
 
   dialogContent.replaceChildren();
 
-  const image = createImage(item.image, item.title);
+  const image = createImage(
+    item.image,
+    item.title,
+    "dialog-image"
+  );
 
   if (image) {
-
-    image.className = "dialog-image";
     image.loading = "eager";
-
     dialogContent.appendChild(image);
-
   }
 
   const body = document.createElement("div");
@@ -311,7 +567,6 @@ function openDetails(item) {
   labels.append(type, status);
 
   const title = document.createElement("h2");
-
   title.textContent = item.title;
 
   const category = document.createElement("p");
@@ -329,13 +584,7 @@ function openDetails(item) {
   meta.className = "dialog-meta";
   meta.textContent = `Posted on ${item.date}`;
 
-  body.append(
-    labels,
-    title,
-    category,
-    description,
-    meta
-  );
+  body.append(labels, title, category, description, meta);
 
   dialogContent.appendChild(body);
 
@@ -344,70 +593,46 @@ function openDetails(item) {
 }
 
 
-// CLOSE DETAILS
-
-document.getElementById("close-dialog")
-  .addEventListener("click", () => {
-
-    dialog.close();
-
-  });
-
-dialog.addEventListener("click", event => {
-
-  if (event.target === dialog) {
-    dialog.close();
-  }
-
-});
-
-
-// RENDER LISTINGS
+// RENDER CATEGORY LISTINGS
 
 function renderListings() {
 
-  const search = searchInput.value
+  const search = listingSearch.value
     .toLowerCase()
     .trim();
 
-  const category = categoryFilter.value;
   const type = typeFilter.value;
   const status = statusFilter.value;
   const sort = sortFilter.value;
 
   let filtered = listings.filter(item => {
 
-    const searchableText = [
-      item.title,
-      item.description,
-      item.category
-    ].join(" ").toLowerCase();
+    const matchesCategory =
+      item.category === activeCategory;
+
+    const searchableText =
+      `${item.title} ${item.description} ${item.category}`
+        .toLowerCase();
 
     const matchesSearch =
       searchableText.includes(search);
 
-    const matchesCategory =
-      category === "all" ||
-      item.category === category;
-
     const matchesType =
-      type === "all" ||
-      item.type === type;
+      type === "all" || item.type === type;
 
     const matchesStatus =
-      status === "all" ||
-      item.status === status;
+      status === "all" || item.status === status;
 
     return (
-      matchesSearch &&
       matchesCategory &&
+      matchesSearch &&
       matchesType &&
       matchesStatus
     );
 
   });
 
-  // SORTING
+  // SORT
 
   if (sort === "newest") {
 
@@ -446,7 +671,13 @@ function renderListings() {
   });
 
   document.getElementById("results-count").textContent =
-    `${filtered.length} listing${filtered.length === 1 ? "" : "s"}`;
+    `${filtered.length} result${filtered.length === 1 ? "" : "s"}`;
+
+  document.getElementById("active-category-count")
+    .textContent =
+      `${listings.filter(item =>
+        item.category === activeCategory
+      ).length} total listings in this category`;
 
   document.getElementById("empty-message").hidden =
     filtered.length !== 0;
@@ -456,9 +687,9 @@ function renderListings() {
 
 // EVENT LISTENERS
 
-searchInput.addEventListener("input", renderListings);
+searchInput.addEventListener("input", renderCategories);
 
-categoryFilter.addEventListener("change", renderListings);
+listingSearch.addEventListener("input", renderListings);
 
 typeFilter.addEventListener("change", renderListings);
 
@@ -466,11 +697,23 @@ statusFilter.addEventListener("change", renderListings);
 
 sortFilter.addEventListener("change", renderListings);
 
+document.getElementById("back-categories")
+  .addEventListener("click", showCategories);
+
+document.getElementById("close-dialog")
+  .addEventListener("click", () => dialog.close());
+
+dialog.addEventListener("click", event => {
+
+  if (event.target === dialog) {
+    dialog.close();
+  }
+
+});
+
 
 // INITIALIZE
 
-loadCategories();
-
 updateStats();
+renderCategories();
 
-renderListings();
