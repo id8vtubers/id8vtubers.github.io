@@ -22,8 +22,8 @@ export const categories = [
         date: "2026-12-12",
 
         images: [
-          "assets/console-1.jpg",
-          "assets/console-2.jpg"
+          "img/console-1.jpg",
+          "img/console-2.jpg"
         ]
       },
 
@@ -36,7 +36,7 @@ export const categories = [
         date: "2026-12-11",
 
         images: [
-          "assets/games-1.jpg"
+          "img/games-1.jpg"
         ]
       }
     ]
