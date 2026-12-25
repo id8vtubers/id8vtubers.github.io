@@ -9,6 +9,7 @@
 export const categories = [
 
   {
+    /*
     id: "games",
     name: "Games",
 
@@ -37,6 +38,7 @@ export const categories = [
       }
     ]
   },
+  */
   {
     id: "vtuber",
     name: "Vtuber",
