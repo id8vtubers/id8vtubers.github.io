@@ -7,9 +7,8 @@
 */
 
 export const categories = [
-
-  {
     /*
+  {
     id: "games",
     name: "Games",
 
