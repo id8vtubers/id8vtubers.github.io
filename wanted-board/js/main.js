@@ -1,3 +1,4 @@
+
 import { categories } from "./data/categories.js";
 
 // ELEMENTS
@@ -10,10 +11,7 @@ const listingsContainer = document.getElementById("listings");
 
 const searchInput = document.getElementById("search");
 const listingSearch = document.getElementById("listing-search");
-
 const typeFilter = document.getElementById("type-filter");
-const statusFilter = document.getElementById("status-filter");
-const sortFilter = document.getElementById("sort-filter");
 
 const dialog = document.getElementById("listing-dialog");
 const dialogContent = document.getElementById("dialog-content");
@@ -21,86 +19,65 @@ const dialogContent = document.getElementById("dialog-content");
 let activeCategory = null;
 
 
-// RANDOM PREVIEW SELECTION
-// Generated once so previews don't change while searching.
+// CATEGORY PREVIEWS
 
 const categoryPreviews = new Map();
 
 function shuffle(items) {
-
   const result = [...items];
 
   for (let i = result.length - 1; i > 0; i--) {
-
     const j = Math.floor(Math.random() * (i + 1));
-
     [result[i], result[j]] = [result[j], result[i]];
-
   }
 
   return result;
-
 }
 
 categories.forEach(category => {
-
   categoryPreviews.set(
     category.id,
     shuffle(category.listings).slice(0, 4)
   );
-
 });
 
 
-// ALL LISTINGS HELPER
+// HELPERS
 
 function getAllListings() {
-
   return categories.flatMap(category =>
-
     category.listings.map(item => ({
       ...item,
       category: category.name,
       categoryId: category.id
     }))
-
   );
-
 }
 
-
-// STATISTICS
 
 function updateStats() {
-
-  const allListings = getAllListings();
+  const listings = getAllListings();
 
   document.getElementById("total-count").textContent =
-    allListings.length;
+    listings.length;
 
   document.getElementById("open-count").textContent =
-    allListings.filter(item => item.status === "open").length;
+    listings.filter(item => item.type === "wanted").length;
 
   document.getElementById("fulfilled-count").textContent =
-    allListings.filter(item => item.status === "fulfilled").length;
-
+    listings.filter(item => item.type === "filled").length;
 }
 
 
-// IMAGE HELPER
-
 function createImage(url, title, className = "listing-image") {
-
   if (!url) return null;
 
   try {
-
     const parsed = new URL(url, document.baseURI);
 
     if (!["https:", "http:"].includes(parsed.protocol)) {
       return null;
     }
-
   } catch {
     return null;
   }
@@ -113,25 +90,28 @@ function createImage(url, title, className = "listing-image") {
   img.className = className;
 
   img.onerror = () => {
-
     const placeholder = document.createElement("div");
 
     placeholder.className = "image-placeholder";
     placeholder.textContent = "Image unavailable";
 
     img.replaceWith(placeholder);
-
   };
 
   return img;
+}
 
+
+function formatType(type) {
+  return type === "in-progress"
+    ? "IN PROGRESS"
+    : type.toUpperCase();
 }
 
 
 // CATEGORY PREVIEW
 
 function createCategoryPreview(category) {
-
   const preview = document.createElement("div");
 
   preview.className = "category-preview";
@@ -141,7 +121,6 @@ function createCategoryPreview(category) {
   preview.dataset.count = selected.length;
 
   if (selected.length === 0) {
-
     const placeholder = document.createElement("div");
 
     placeholder.className = "category-preview-placeholder";
@@ -150,52 +129,35 @@ function createCategoryPreview(category) {
     preview.appendChild(placeholder);
 
     return preview;
-
   }
 
   selected.forEach(item => {
-
     const tile = document.createElement("div");
 
     tile.className = "category-preview-tile";
 
-    const firstImage = item.images?.[0];
+    const img = createImage(
+      item.images?.[0],
+      item.title,
+      "category-preview-image"
+    );
 
-    if (firstImage) {
-
-      const img = createImage(
-        firstImage,
-        item.title,
-        "category-preview-image"
-      );
-
-      if (img) {
-        tile.appendChild(img);
-      } else {
-        tile.textContent = "No image";
-      }
-
+    if (img) {
+      tile.appendChild(img);
     } else {
-
       tile.textContent = "No image";
-
     }
 
     preview.appendChild(tile);
-
   });
 
   return preview;
-
 }
 
 
 // CATEGORY CARD
 
 function createCategoryCard(category) {
-
-  const items = category.listings;
-
   const card = document.createElement("article");
 
   card.className = "category-card";
@@ -212,14 +174,14 @@ function createCategoryCard(category) {
   const title = document.createElement("h3");
   title.textContent = category.name;
 
-  const openCount = items.filter(
-    item => item.status === "open"
+  const openCount = category.listings.filter(
+    item => item.type === "wanted"
   ).length;
 
   const description = document.createElement("p");
 
   description.textContent =
-    `${openCount} open listing${openCount === 1 ? "" : "s"}`;
+    `${openCount} wanted listing${openCount === 1 ? "" : "s"}`;
 
   const bottom = document.createElement("div");
 
@@ -230,7 +192,7 @@ function createCategoryCard(category) {
   count.className = "category-count";
 
   count.textContent =
-    `${items.length} total listing${items.length === 1 ? "" : "s"}`;
+    `${category.listings.length} total listing${category.listings.length === 1 ? "" : "s"}`;
 
   const arrow = document.createElement("span");
 
@@ -238,65 +200,48 @@ function createCategoryCard(category) {
   arrow.textContent = "→";
 
   bottom.append(count, arrow);
-
   info.append(title, description, bottom);
 
   card.appendChild(info);
 
-  card.addEventListener("click", () => {
-    openCategory(category);
-  });
+  card.addEventListener("click", () => openCategory(category));
 
   card.addEventListener("keydown", event => {
-
     if (
       event.target === card &&
       (event.key === "Enter" || event.key === " ")
     ) {
-
       event.preventDefault();
       openCategory(category);
-
     }
-
   });
 
   return card;
-
 }
 
 
 // CATEGORY OVERVIEW
 
 function renderCategories() {
-
   const search = searchInput.value.toLowerCase().trim();
 
   const filtered = categories.filter(category => {
-
-    const categoryMatches =
-      category.name.toLowerCase().includes(search);
-
-    const listingMatches = category.listings.some(item =>
-
-      `${item.title} ${item.description}`
-        .toLowerCase()
-        .includes(search)
-
+    return (
+      category.name.toLowerCase().includes(search) ||
+      category.listings.some(item =>
+        `${item.title} ${item.description}`
+          .toLowerCase()
+          .includes(search)
+      )
     );
-
-    return categoryMatches || listingMatches;
-
   });
 
   categoryContainer.replaceChildren();
 
   filtered.forEach(category => {
-
     categoryContainer.appendChild(
       createCategoryCard(category)
     );
-
   });
 
   document.getElementById("category-count").textContent =
@@ -304,14 +249,12 @@ function renderCategories() {
 
   document.getElementById("category-empty").hidden =
     filtered.length !== 0;
-
 }
 
 
 // OPEN CATEGORY
 
 function openCategory(category) {
-
   activeCategory = category;
 
   categoryView.hidden = true;
@@ -322,8 +265,6 @@ function openCategory(category) {
 
   listingSearch.value = "";
   typeFilter.value = "all";
-  statusFilter.value = "all";
-  sortFilter.value = "newest";
 
   renderListings();
 
@@ -331,14 +272,12 @@ function openCategory(category) {
     top: document.querySelector(".board").offsetTop,
     behavior: "smooth"
   });
-
 }
 
 
 // BACK TO CATEGORIES
 
 function showCategories() {
-
   activeCategory = null;
 
   listingView.hidden = true;
@@ -352,14 +291,12 @@ function showCategories() {
     top: document.querySelector(".board").offsetTop,
     behavior: "smooth"
   });
-
 }
 
 
 // LISTING CARD
 
 function createCard(item) {
-
   const card = document.createElement("article");
 
   card.className = "listing-card";
@@ -367,23 +304,17 @@ function createCard(item) {
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `View ${item.title}`);
 
-  const firstImage = item.images?.[0];
-
-  const image = createImage(firstImage, item.title);
+  const image = createImage(item.images?.[0], item.title);
 
   if (image) {
-
     card.appendChild(image);
-
   } else {
-
     const placeholder = document.createElement("div");
 
     placeholder.className = "image-placeholder";
     placeholder.textContent = "No image available";
 
     card.appendChild(placeholder);
-
   }
 
   const content = document.createElement("div");
@@ -397,19 +328,14 @@ function createCard(item) {
   const type = document.createElement("span");
 
   type.className = `pill ${item.type}`;
-  type.textContent = item.type.toUpperCase();
-
-  const status = document.createElement("span");
-
-  status.className = `pill ${item.status}`;
-  status.textContent = item.status.toUpperCase();
+  type.textContent = formatType(item.type);
 
   const category = document.createElement("span");
 
   category.className = "listing-category";
   category.textContent = item.category;
 
-  labels.append(type, status, category);
+  labels.append(type, category);
 
   const title = document.createElement("h3");
   title.textContent = item.title;
@@ -417,52 +343,39 @@ function createCard(item) {
   const description = document.createElement("p");
   description.textContent = item.description;
 
-  const footer = document.createElement("div");
-
-  footer.className = "listing-footer";
-  footer.textContent = `Posted: ${item.date}`;
-
-  content.append(labels, title, description, footer);
+  content.append(labels, title, description);
 
   card.appendChild(content);
 
   card.addEventListener("click", () => openDetails(item));
 
   card.addEventListener("keydown", event => {
-
     if (
       event.target === card &&
       (event.key === "Enter" || event.key === " ")
     ) {
-
       event.preventDefault();
       openDetails(item);
-
     }
-
   });
 
   return card;
-
 }
 
 
-// LISTING DETAILS AND IMAGE GALLERY
+// LISTING DETAILS
 
 function openDetails(item) {
-
   dialogContent.replaceChildren();
 
   const images = item.images || [];
 
   if (images.length > 0) {
-
     const gallery = document.createElement("div");
 
     gallery.className = "dialog-gallery";
 
     images.forEach((url, index) => {
-
       const img = createImage(
         url,
         `${item.title} - image ${index + 1}`,
@@ -472,11 +385,11 @@ function openDetails(item) {
       if (img) {
         gallery.appendChild(img);
       }
-
     });
 
-    dialogContent.appendChild(gallery);
-
+    if (gallery.children.length > 0) {
+      dialogContent.appendChild(gallery);
+    }
   }
 
   const body = document.createElement("div");
@@ -490,14 +403,9 @@ function openDetails(item) {
   const type = document.createElement("span");
 
   type.className = `pill ${item.type}`;
-  type.textContent = item.type.toUpperCase();
+  type.textContent = formatType(item.type);
 
-  const status = document.createElement("span");
-
-  status.className = `pill ${item.status}`;
-  status.textContent = item.status.toUpperCase();
-
-  labels.append(type, status);
+  labels.appendChild(type);
 
   const title = document.createElement("h2");
   title.textContent = item.title;
@@ -517,59 +425,39 @@ function openDetails(item) {
   meta.className = "dialog-meta";
 
   meta.textContent =
-    `Posted on ${item.date} · ${images.length} image${images.length === 1 ? "" : "s"}`;
+    `${images.length} image${images.length === 1 ? "" : "s"}`;
 
   body.append(labels, title, category, description, meta);
 
   dialogContent.appendChild(body);
 
   dialog.showModal();
-
 }
 
 
 // RENDER LISTINGS
 
 function renderListings() {
-
   if (!activeCategory) return;
 
   const search = listingSearch.value.toLowerCase().trim();
-
   const type = typeFilter.value;
-  const status = statusFilter.value;
-  const sort = sortFilter.value;
 
-  let filtered = activeCategory.listings
+  const filtered = activeCategory.listings
     .map(item => ({
       ...item,
       category: activeCategory.name,
       categoryId: activeCategory.id
     }))
     .filter(item => {
-
       const searchableText =
         `${item.title} ${item.description}`.toLowerCase();
 
       return (
         searchableText.includes(search) &&
-        (type === "all" || item.type === type) &&
-        (status === "all" || item.status === status)
+        (type === "all" || item.type === type)
       );
-
     });
-
-  if (sort === "newest") {
-    filtered.sort((a, b) => b.date.localeCompare(a.date));
-  }
-
-  if (sort === "oldest") {
-    filtered.sort((a, b) => a.date.localeCompare(b.date));
-  }
-
-  if (sort === "alphabetical") {
-    filtered.sort((a, b) => a.title.localeCompare(b.title));
-  }
 
   listingsContainer.replaceChildren();
 
@@ -586,7 +474,6 @@ function renderListings() {
 
   document.getElementById("empty-message").hidden =
     filtered.length !== 0;
-
 }
 
 
@@ -598,10 +485,6 @@ listingSearch.addEventListener("input", renderListings);
 
 typeFilter.addEventListener("change", renderListings);
 
-statusFilter.addEventListener("change", renderListings);
-
-sortFilter.addEventListener("change", renderListings);
-
 document.getElementById("back-categories")
   .addEventListener("click", showCategories);
 
@@ -609,11 +492,9 @@ document.getElementById("close-dialog")
   .addEventListener("click", () => dialog.close());
 
 dialog.addEventListener("click", event => {
-
   if (event.target === dialog) {
     dialog.close();
   }
-
 });
 
 
