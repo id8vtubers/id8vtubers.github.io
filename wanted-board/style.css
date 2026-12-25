@@ -71,7 +71,7 @@ body {
       rgba(17, 21, 28, 0.75) 45%,
       rgba(17, 21, 28, 0.25) 100%
     ),
-    url("img/cover.png") center / cover no-repeat;
+    url("img/cover.png") center top / cover no-repeat;
 
   border-bottom: 1px solid var(--border);
 }
