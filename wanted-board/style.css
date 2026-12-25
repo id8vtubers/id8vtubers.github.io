@@ -507,7 +507,7 @@ footer {
 
   .hero {
     min-height: 420px;
-    background-position: center;
+    background-position: center top;
     padding: 55px 6%;
   }
 
