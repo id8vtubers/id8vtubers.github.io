@@ -55,7 +55,7 @@ export const categories = [
         date: "2026-12-25",
 
         images: [
-          "assets/snuffy.png"
+          "img/snuffy.png"
         ]
       },
       {
@@ -67,7 +67,7 @@ export const categories = [
         date: "2026-12-25",
 
         images: [
-          "assets/essie.png"
+          "img/essie.png"
         ]
       },
       {
@@ -79,7 +79,7 @@ export const categories = [
         date: "2026-12-25",
 
         images: [
-          "assets/laimu.png"
+          "img/laimu.png"
         ]
       },
       {
@@ -91,7 +91,7 @@ export const categories = [
         date: "2026-12-25",
 
         images: [
-          "assets/tob.png"
+          "img/tob.png"
         ]
       }
     ]
