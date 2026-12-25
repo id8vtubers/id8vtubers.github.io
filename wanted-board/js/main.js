@@ -107,7 +107,7 @@ function createImage(url, title, className = "listing-image") {
 
   const img = document.createElement("img");
 
-  img.src = url;
+  img.src = new URL(url, document.baseURI).href;
   img.alt = title;
   img.loading = "lazy";
   img.className = className;
