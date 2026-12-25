@@ -41,63 +41,59 @@ export const categories = [
       }
     ]
   },
-
-  {
-    id: "home",
-    name: "Home",
-
-    listings: [
-      {
-        title: "Desk lamp available",
-        description: "Extra desk lamp in good condition.",
-
-        type: "offered",
-        status: "open",
-        date: "2026-12-10",
-
-        images: [
-          "assets/lamp.jpg"
-        ]
-      }
-    ]
-  },
-
-  {
-    id: "art",
-    name: "Art",
-
-    listings: [
-      {
-        title: "Looking for art supplies",
-        description: "Interested in spare sketchbooks, pencils, markers, or other art materials.",
-
-        type: "wanted",
-        status: "fulfilled",
-        date: "2026-12-05",
-
-        images: []
-      }
-    ]
-  },
-
   {
     id: "vtuber",
     name: "Vtuber",
 
     listings: [
       {
-        title: "Pipkin Pippa",
-        description: "This rabbit needs to get it.",
+        title: "Snuffy",
+        description: "The one true Raccoon deity",
 
         type: "wanted",
         status: "open",
-        date: "2026-12-05",
+        date: "2026-12-25",
 
         images: [
-          "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vpnk2jcvw56t4jr4xbfeih5y/bafkreicktgiglb72ddcaizbnd2gk7g7kwei574jgldlxql3exbgzaaovwu"
+          "assets/snuffy.png"
+        ]
+      },
+      {
+        title: "Essie",
+        description: "Cute little sister sheep",
+
+        type: "wanted",
+        status: "open",
+        date: "2026-12-25",
+
+        images: [
+          "assets/essie.png"
+        ]
+      },
+      {
+        title: "Laimu",
+        description: "Snuffy's GF and my wife",
+
+        type: "wanted",
+        status: "open",
+        date: "2026-12-25",
+
+        images: [
+          "assets/laimu.png"
+        ]
+      },
+      {
+        title: "Tob",
+        description: "Tomboy friend you fish with",
+
+        type: "wanted",
+        status: "open",
+        date: "2026-12-25",
+
+        images: [
+          "assets/tob.png"
         ]
       }
     ]
   }
-
 ];
