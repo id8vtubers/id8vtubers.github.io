@@ -18,8 +18,6 @@ export const categories = [
         description: "Looking for an older handheld gaming device in good condition.",
 
         type: "wanted",
-        status: "open",
-        date: "2026-12-12",
 
         images: [
           "img/console-1.jpg",
@@ -32,8 +30,6 @@ export const categories = [
         description: "Some older games available for someone who wants them.",
 
         type: "offered",
-        status: "open",
-        date: "2026-12-11",
 
         images: [
           "img/games-1.jpg"
@@ -51,8 +47,6 @@ export const categories = [
         description: "The one true Raccoon deity",
 
         type: "wanted",
-        status: "open",
-        date: "2026-12-25",
 
         images: [
           "img/snuffy.png"
@@ -63,8 +57,6 @@ export const categories = [
         description: "Cute little sister sheep",
 
         type: "wanted",
-        status: "open",
-        date: "2026-12-25",
 
         images: [
           "img/essie.png"
@@ -75,8 +67,6 @@ export const categories = [
         description: "Snuffy's GF and my wife",
 
         type: "wanted",
-        status: "open",
-        date: "2026-12-25",
 
         images: [
           "img/laimu.png"
@@ -87,8 +77,6 @@ export const categories = [
         description: "Tomboy friend you fish with",
 
         type: "wanted",
-        status: "open",
-        date: "2026-12-25",
 
         images: [
           "img/tob.png"
