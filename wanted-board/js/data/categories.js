@@ -100,7 +100,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/vtuber/okayu.png"
+          "img/vtuber/okayu.jpg"
         ]
       },
       {
