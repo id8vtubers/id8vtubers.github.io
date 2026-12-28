@@ -32,7 +32,7 @@ export const categories = [
         type: "offered",
 
         images: [
-          "img/games-1.jpg"
+          "img/clothes/00.jpg"
         ]
       }
     ]
@@ -84,5 +84,181 @@ export const categories = [
         ]
       }
     ]
+  },
+	{
+	id: "clothes",
+	name: "Clothes",
+
+	listings: [
+	  {
+		title: "Cowboy Attire",
+		description: "Yee-haw partner, need a mix between RDR2 and Ultimate Werewolf",
+
+		type: "wanted",
+
+		images: [
+		  "img/clothes/cowboy-1.jpg",
+		  "img/clothes/cowboy-2.png",
+		  "img/clothes/cowboy-3.jpg"
+		]
+	  },
+
+	  {
+		title: "Gamer Girl",
+		description: "Cracking a Gamer Fuel and going long into the night",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/gamer-1.jpg",
+		  "img/clothes/gamer-2.jpg"
+		]
+	  },
+
+	  {
+		title: "Red Riding Hood",
+		description: "This girl doesn't have to worry about running into a predator in the woods",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/red-riding-hood-1.jpg",
+		  "img/clothes/red-riding-hood-2.jpg",
+		  "img/clothes/red-riding-hood-3.jpg"
+		]
+	  },
+
+	  {
+		title: "Funny Shirts",
+		description: "Placeholder for all the funny shirts",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/shirt-1.png"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 1",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/00.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 2",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/01.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 3",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/02.png"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 4",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/03.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 5",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/04.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 6",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/05.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 7",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/06.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 8",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/07.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 9",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/08.jpg"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 10",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/09.png"
+		]
+	  },
+
+	  {
+		title: "Other Clothing - 11",
+		description: "Placeholder for all misc clothing",
+
+		type: "offered",
+
+		images: [
+		  "img/clothes/10.jpg"
+		]
+	  }
+	]
   }
 ];
