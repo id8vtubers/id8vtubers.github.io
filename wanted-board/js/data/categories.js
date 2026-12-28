@@ -50,7 +50,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/snuffy.png"
+          "img/vtuber/snuffy.png"
         ]
       },
       {
@@ -60,7 +60,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/essie.png"
+          "img/vtuber/essie.png"
         ]
       },
       {
@@ -70,7 +70,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/laimu.png"
+          "img/vtuber/laimu.png"
         ]
       },
       {
@@ -80,7 +80,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/tob.png"
+          "img/vtuber/tob.png"
         ]
       },
       {
@@ -90,7 +90,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/pippa.jpg"
+          "img/vtuber/pippa.jpg"
         ]
       },
       {
@@ -100,7 +100,7 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/okayu.png"
+          "img/vtuber/okayu.png"
         ]
       },
       {
@@ -110,9 +110,9 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/buffpup-1.jpg",
-		  "img/buffpup-2.jpg",
-		  "img/buffpup-3.jpg"
+          "img/vtuber/buffpup-1.jpg",
+		  "img/vtuber/buffpup-2.jpg",
+		  "img/vtuber/buffpup-3.jpg"
         ]
       },
       {
@@ -122,8 +122,8 @@ export const categories = [
         type: "wanted",
 
         images: [
-          "img/fuwamoco-1.png",
-		  "img/fuwamoco-2.png"
+          "img/vtuber/fuwamoco-1.png",
+		  "img/vtuber/fuwamoco-2.png"
         ]
       }
     ]
