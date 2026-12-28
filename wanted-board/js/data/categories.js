@@ -1,7 +1,7 @@
 /*
   WANTED BOARD DATA
 
-  type: wanted | offered
+  type: wanted | wanted
   status: open | fulfilled
   images: array of image URLs
 */
@@ -29,7 +29,7 @@ export const categories = [
         title: "Old games available",
         description: "Some older games available for someone who wants them.",
 
-        type: "offered",
+        type: "wanted",
 
         images: [
           "img/clothes/00.jpg"
@@ -150,7 +150,7 @@ export const categories = [
 		title: "Gamer Girl",
 		description: "Cracking a Gamer Fuel and going long into the night",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/gamer-1.jpg",
@@ -162,7 +162,7 @@ export const categories = [
 		title: "Red Riding Hood",
 		description: "This girl doesn't have to worry about running into a predator in the woods",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/red-riding-hood-1.jpg",
@@ -175,7 +175,7 @@ export const categories = [
 		title: "Funny Shirts",
 		description: "Placeholder for all the funny shirts",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/shirt-1.png"
@@ -186,7 +186,7 @@ export const categories = [
 		title: "Other Clothing - 1",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/00.jpg"
@@ -197,7 +197,7 @@ export const categories = [
 		title: "Other Clothing - 2",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/01.jpg"
@@ -208,7 +208,7 @@ export const categories = [
 		title: "Other Clothing - 3",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/02.png"
@@ -219,7 +219,7 @@ export const categories = [
 		title: "Other Clothing - 4",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/03.jpg"
@@ -230,7 +230,7 @@ export const categories = [
 		title: "Other Clothing - 5",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/04.jpg"
@@ -241,7 +241,7 @@ export const categories = [
 		title: "Other Clothing - 6",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/05.jpg"
@@ -252,7 +252,7 @@ export const categories = [
 		title: "Other Clothing - 7",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/06.jpg"
@@ -263,7 +263,7 @@ export const categories = [
 		title: "Other Clothing - 8",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/07.jpg"
@@ -274,7 +274,7 @@ export const categories = [
 		title: "Other Clothing - 9",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/08.jpg"
@@ -285,7 +285,7 @@ export const categories = [
 		title: "Other Clothing - 10",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/09.png"
@@ -296,7 +296,7 @@ export const categories = [
 		title: "Other Clothing - 11",
 		description: "Placeholder for all misc clothing",
 
-		type: "offered",
+		type: "wanted",
 
 		images: [
 		  "img/clothes/10.jpg"
